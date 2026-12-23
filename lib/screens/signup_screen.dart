@@ -94,12 +94,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   hint: 'you@university.edu',
                   icon: Icons.email_outlined,
                   controller: emailController,
+  
                   validator: (value) {
                     if (value == null || !value.contains('@')) {
                       return 'Enter a valid email';
                     }
                     return null;
-                  },
+                    },
                 ),
 
                 SizedBox(height: 15),
@@ -114,6 +115,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     if (value == null || value.length < 6) {
                       return 'Password must be at least 6 characters';
                     }
+                     if (value.length < 8) {
+                       return 'Password must be at least 8 characters';
+                       }
                     return null;
                   },
                 ),

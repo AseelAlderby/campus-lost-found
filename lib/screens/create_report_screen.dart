@@ -64,30 +64,46 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
 
               SizedBox(height: 15),
 
-              CustomTextField(
-                label: 'Location',
-                hint: 'Location',
-                icon: Icons.location_on,
-                controller: location,
-              ),
+             
+CustomTextField(
+  label: 'Location',
+  hint: 'Location',
+  icon: Icons.location_on,
+  controller: location,
+  validator: (v) =>
+      v == null || v.trim().isEmpty ? 'Location is required' : null,
+),
+
 
               SizedBox(height: 15),
 
-              CustomTextField(
-                label: 'Description',
-                hint: 'Description',
-                icon: Icons.description,
-                controller: description,
-              ),
+             
+CustomTextField(
+  label: 'Description',
+  hint: 'Description',
+  icon: Icons.description,
+  controller: description,
+  validator: (v) =>
+      v == null || v.trim().isEmpty ? 'Description is required' : null,
+),
+
 
               SizedBox(height: 15),
 
-              CustomTextField(
-                label: 'Contact',
-                hint: 'Phone or email',
-                icon: Icons.phone,
-                controller: contact,
-              ),
+              
+CustomTextField(
+  label: 'Contact',
+  hint: 'Phone or email',
+  icon: Icons.phone,
+  controller: contact,
+  validator: (v) {
+    if (v == null || v.trim().isEmpty) {
+      return 'Contact is required';
+    }
+    return null;
+  },
+),
+
 
               SizedBox(height: 20),
 
