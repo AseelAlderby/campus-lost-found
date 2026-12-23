@@ -22,11 +22,15 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
 
-    if (report != null && mounted) {
-      setState(() {
-        reports.add(report);
-      });
-    }
+    
+if (report != null && mounted) {
+  await saveReport(report);
+
+  if (mounted) {
+    setState(() {});
+  }
+}
+
   }
 
   @override
